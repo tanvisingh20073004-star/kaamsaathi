@@ -4,7 +4,9 @@ const cors = require("cors");
 const Database = require("better-sqlite3");
 
 const app = express();
-const db = new Database("kaamsaathi.db");
+const db = new Database(
+  process.env.DB_PATH || "kaamsaathi.db"
+);
 
 app.use(cors());
 app.use(express.json());
@@ -158,7 +160,7 @@ app.get("/api/transactions", (req, res) => {
   res.json(history);
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 // Get all expenses
 app.get("/api/expenses", (req, res) => {
   const expenses = db.prepare(`
@@ -249,6 +251,6 @@ app.get("/api/daily-summary", (req, res) => {
 });
 
 
-app.listen(PORT, () => {
-  console.log(`KAAMSAATHI backend running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`KAAMSAATHI backend running on port ${PORT}`);
 });

@@ -1,6 +1,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const initialCustomers = [
   { id: 1, name: "Ramesh Kumar", phone: "9876543210", amount: 1250 },
@@ -34,7 +36,7 @@ const [customerError, setCustomerError] = useState("");
   async function fetchTransactions() {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/transactions"
+      `${API_BASE_URL}/api/transactions`
     );
 
     if (!response.ok) {
@@ -49,7 +51,7 @@ const [customerError, setCustomerError] = useState("");
 }
 async function fetchExpenses() {
   try {
-    const response = await fetch("http://localhost:5000/api/expenses");
+    const response = await fetch(`${API_BASE_URL}/api/expenses`);
 
     if (!response.ok) {
       throw new Error("Unable to load expenses");
@@ -65,7 +67,7 @@ async function fetchExpenses() {
 async function fetchDailySummary() {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/daily-summary"
+      `${API_BASE_URL}/api/daily-summary`
     );
 
     if (!response.ok) {
@@ -89,7 +91,7 @@ async function addCustomer() {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/customers", {
+    const response = await fetch(`${API_BASE_URL}/api/customers`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -103,7 +105,7 @@ async function addCustomer() {
       throw new Error(data.error || "Unable to add customer.");
     }
 
-    await fetch("http://localhost:5000/api/customers")
+    await fetch(`${API_BASE_URL}/api/customers`)
       .then(res => res.json())
       .then(data => setCustomers(data));
 
@@ -124,7 +126,7 @@ async function addCustomer() {
   (sum, customer) => sum + Number(customer.balance || 0), 0
 );
   useEffect(() => {
-  fetch("http://localhost:5000/api/customers")
+  fetch(`${API_BASE_URL}/api/customers`)
     .then((response) => {
       if (!response.ok) throw new Error("Failed to load customers");
       return response.json();
@@ -228,7 +230,7 @@ const [dailySummary, setDailySummary] = useState(null);
 async function speakDailySummary() {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/daily-summary"
+      `${API_BASE_URL}/api/daily-summary`
     );
 
     if (!response.ok) {
@@ -415,7 +417,7 @@ async function confirmTransaction() {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/transactions",
+      `${API_BASE_URL}/api/transactions`,
       {
         method: "POST",
         headers: {
@@ -464,7 +466,7 @@ async function confirmExpense() {
   if (!pendingExpense) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/expenses", {
+    const response = await fetch(`${API_BASE_URL}/api/expenses`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
